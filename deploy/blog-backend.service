@@ -1,0 +1,20 @@
+[Unit]
+Description=Blog Backend Service
+Documentation=https://github.com/yourusername/blog-system
+After=network.target mysql.service redis.service
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/blog-backend
+Environment="SPRING_PROFILES_ACTIVE=production"
+Environment="JAVA_OPTS=-Xms512m -Xmx1024m -XX:+UseG1GC"
+ExecStart=/usr/bin/java -jar /opt/blog-backend/blog-backend-1.0.0.jar
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=blog-backend
+
+[Install]
+WantedBy=multi-user.target
